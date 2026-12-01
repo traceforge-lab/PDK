@@ -1,10 +1,10 @@
 ---
 name: context
-description: Find relevant project facts and minimize context consumption.
+description: Route tasks and retrieve only necessary Pisco context; avoid repeated reads.
 ---
 
-# Pisco — context
+General question: no project reads. Settled decision: answer using existing context, or load only relevant topic memory. Current implementation: verify specific source. Edit: inspect relevant symbol, callers and tests. High-risk hardware, security or OTA: expand review as needed.
 
-Inspect git status and targeted file names first. Search symbols with rg; read only relevant ranges. Load the hardware/design reference only if needed. Prefer concise diffs and summarized test output. Do not truncate failures needed for diagnosis. Treat existing repository code and verified documentation as evidence; identify conflicts. Return paths and unresolved questions, not a full project recap.
+From the actual Pisco checkout run `python "${CLAUDE_PLUGIN_ROOT}/scripts/memory.py" load TOPIC` only if existing conversation context is insufficient. Topics: design, expressions, widgets, hardware, firmware, simulator, documentation, ota, validator, architecture. SOURCE_MATCH validates listed source bytes only; STALE identifies changed sources; MISSING needs targeted discovery; UNVERIFIED_NOTE is not evidence of implementation. Do not reread unchanged information already available unless correctness requires it.
 
-For project facts, read only the relevant section of ${CLAUDE_PLUGIN_ROOT}/references/project.md if available. If unavailable, locate the plugin reference manually. Treat it as a baseline, not verified current firmware. Finish with changes, evidence and unresolved issues.
+Use native targeted search (rg/LSP) and bounded reads, not whole-project scans. For noisy non-sensitive logs, use `python "${CLAUDE_PLUGIN_ROOT}/scripts/context.py" LOGFILE`; keep original log and exit status. Summaries are locators, not complete evidence. Update only affected topic notes after verified milestones. See memory skill. Never reduce output quality or omit necessary checks for savings.

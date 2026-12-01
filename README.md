@@ -1,31 +1,20 @@
 # Pisco Development Kit (PDK)
 
-Claude Code plugin for the Pisco robot. Version 0.1.0 — initial skills-based implementation.
+Version 0.2.0 — Ultra Efficiency. Eleven Claude Code skills, local persistent project memory and quality-first context routing. Requires Git and Python 3.10+ for helpers.
 
-## Installation (Windows / PowerShell)
-Clone the private repository (GitHub authentication required):
+## Install
+Within Claude Code: `/plugin marketplace add traceforge-lab/PDK` then `/plugin install pisco-development-kit@pisco-tools`. Private repo access required. Alternatively clone and run `claude --plugin-dir "C:\path\to\PDK"` from the Pisco checkout. Existing users can update the marketplace and plugin through the Claude Code plugin manager.
 
-```powershell
-git clone https://github.com/traceforge-lab/PDK.git
-```
-
-From the Pisco firmware project directory, run:
+## Persistent memory
+Use `/pisco-development-kit:context` or `/pisco-development-kit:memory` from the actual Pisco checkout. General questions require no repository read; settled decisions reuse available context or one topic note. Current implementation and edits require relevant verification. Checkpoints survive sessions under the checkout's Git metadata (`pdk-memory`); SHA-256 checks listed source bytes, including uncommitted changes. Unlisted dependencies and new files still need review where relevant. Initial notes are populated as work is verified; no automatic ingestion of old chats or Notion. Helpers are invoked by skills or manually, not mandatory hooks. No automatic model selection, token interception, telemetry or cloud sync.
 
 ```powershell
-claude --plugin-dir "C:\path\to\PDK"
+python C:\path\to\PDK\scripts\memory.py load design
+python C:\path\to\PDK\scripts\memory.py save design --note-file note.txt --source src/display.cpp
+python C:\path\to\PDK\scripts\context.py build.log
 ```
 
-Use `/pisco-development-kit:context`, `:design`, `:expressions`, `:widgets`, `:hardware`, `:firmware`, `:simulator`, `:documentation`, `:ota`, or `:validator` (each with the full plugin namespace). Skills can also be selected by relevance. See https://code.claude.com/docs/en/plugins for current CLI behavior.
-
-## Marketplace installation
-In Claude Code try `/plugin marketplace add traceforge-lab/PDK` then `/plugin install pisco-development-kit@pisco-tools`. Private repository access is required.
-
-## Token discipline
-Targeted search and reads, selective skills, concise results, evidence-driven edits. No guaranteed numerical token savings; measure comparable tasks with and without plugin. No runtime token interception, automatic MCP installation or telemetry.
+Only use non-sensitive notes and logs. Filename exclusions are not a complete secret scanner. Never commit credentials. Keep repo private unless reviewed.
 
 ## Validation
-Run `python tests/validate.py` from this folder. This checks package structure, manifest consistency and skill metadata. A live Claude Code install, firmware build, Notion integration and physical hardware test are still required. External MCP connectors are optional and not bundled.
-
-## Privacy
-No credentials or private personal information included. Never commit signing keys, tokens, Wi-Fi secrets or raw user telemetry. Keep this repository private unless deliberately reviewed for publication.
-
+Run `python tests/validate.py` and `python -m unittest discover -s tests -p 'test_*.py' -v`. CI runs both. Actual Claude installation and matched token/quality benchmark still required. See `references/efficiency.md`.

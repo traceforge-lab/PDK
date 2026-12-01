@@ -1,0 +1,6 @@
+# Quality-first efficiency
+Route by question type. General questions need no project access. Reuse existing context or a single topic note for settled decisions. Verify current implementation through targeted reads. For edits check affected callers and tests; for ambiguous or high-risk work expand investigation. Prefer one skill, adding another only if materially useful. No forced model downgrades or hard token caps. Never reduce requested detail or quality gates.
+
+Before reading broad context, use known paths and native symbol search. Do not repeat unchanged tool calls. Keep full raw diagnostics and exit code; summaries only navigate. Save verified topic checkpoints, never secrets. Freshness verifies listed sources only; account for unlisted or new dependencies. For design verify actual previews at native 240x280, approved pixel eyes, hierarchy, readability, motion and representative states. For firmware verify relevant builds, safety, timing and memory. Report PASS/FAIL/NOT RUN accurately.
+
+Measure actual savings through matched baseline and PDK sessions with same model, effort, starting commit, task and acceptance tests; record all input/output/cache tokens, retries, cost, elapsed time and quality. Repeat at least three times per condition. Reject savings if quality regresses.
