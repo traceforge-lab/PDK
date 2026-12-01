@@ -1,0 +1,5 @@
+{
+  "name": "pisco-development-kit",
+  "version": "0.1.0",
+  "description": "Modular development workflows for the Pisco robot: selective context, design, embedded firmware and validation."
+}

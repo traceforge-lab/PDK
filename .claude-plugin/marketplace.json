@@ -1,0 +1,14 @@
+{
+  "name": "pisco-tools",
+  "owner": {
+    "name": "PiscoNet"
+  },
+  "plugins": [
+    {
+      "name": "pisco-development-kit",
+      "source": "./",
+      "description": "Pisco development workflows",
+      "version": "0.1.0"
+    }
+  ]
+}
